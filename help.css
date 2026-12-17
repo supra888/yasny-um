@@ -1,0 +1,314 @@
+/* Справка пользователя «Ясный Ум». Использует переменные основной темы. */
+
+.help-open-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 11px;
+  min-width: 190px;
+  min-height: 56px;
+  margin: 18px auto 4px;
+  padding: 10px 19px;
+  border: 2px solid var(--border-color, #D5DED7);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.9);
+  color: var(--accent-primary, #176B57);
+  font: inherit;
+  font-size: 19px;
+  font-weight: 750;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(29, 48, 43, 0.055);
+  transition: background-color 160ms ease, border-color 160ms ease, transform 160ms ease;
+}
+
+.help-open-btn:hover {
+  border-color: var(--accent-primary, #176B57);
+  background: #FFFFFF;
+}
+
+.help-open-btn:active {
+  transform: scale(0.98);
+}
+
+.help-open-btn:focus-visible,
+.help-close-btn:focus-visible,
+.help-done-btn:focus-visible {
+  outline: 4px solid var(--focus-ring, #A66B13);
+  outline-offset: 3px;
+}
+
+.help-open-btn__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 31px;
+  width: 31px;
+  height: 31px;
+  border-radius: 50%;
+  background: var(--bg-subtle, #EDF2EB);
+  color: var(--accent-primary, #176B57);
+  font-size: 21px;
+  font-weight: 850;
+  line-height: 1;
+}
+
+.help-dialog {
+  width: min(760px, calc(100vw - 28px));
+  max-width: none;
+  max-height: min(88vh, 900px);
+  max-height: min(88dvh, 900px);
+  margin: auto;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid var(--border-color, #D5DED7);
+  border-radius: 25px;
+  background: var(--bg-main, #F5F6F1);
+  color: var(--text-primary, #1D302B);
+  box-shadow: 0 24px 70px rgba(14, 33, 27, 0.28);
+}
+
+.help-dialog::backdrop {
+  background: rgba(14, 33, 27, 0.58);
+  -webkit-backdrop-filter: blur(3px);
+  backdrop-filter: blur(3px);
+}
+
+.help-dialog__panel {
+  display: flex;
+  flex-direction: column;
+  max-height: min(88vh, 900px);
+  max-height: min(88dvh, 900px);
+  min-height: 0;
+}
+
+.help-dialog__header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 18px;
+  padding: 25px 27px 21px;
+  border-bottom: 1px solid var(--border-color, #D5DED7);
+  background: #FFFFFF;
+}
+
+.help-dialog__heading {
+  min-width: 0;
+}
+
+.help-dialog__eyebrow {
+  margin: 0 0 7px;
+  color: var(--accent-primary, #176B57);
+  font-size: 13px;
+  font-weight: 850;
+  letter-spacing: 0.09em;
+}
+
+.help-dialog__title {
+  margin: 0;
+  color: var(--text-primary, #1D302B);
+  font-size: clamp(25px, 5vw, 33px);
+  font-weight: 850;
+  line-height: 1.18;
+}
+
+.help-dialog__intro {
+  max-width: 570px;
+  margin: 10px 0 0;
+  color: var(--text-secondary, #4B5F57);
+  font-size: 18px;
+  line-height: 1.45;
+}
+
+.help-close-btn {
+  display: inline-flex;
+  flex: 0 0 50px;
+  align-items: center;
+  justify-content: center;
+  width: 50px;
+  height: 50px;
+  padding: 0 0 4px;
+  border: 2px solid var(--border-color, #D5DED7);
+  border-radius: 15px;
+  background: #FFFFFF;
+  color: var(--text-primary, #1D302B);
+  font: inherit;
+  font-size: 34px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.help-close-btn:hover {
+  border-color: var(--accent-primary, #176B57);
+  background: var(--bg-subtle, #EDF2EB);
+}
+
+.help-dialog__content {
+  min-height: 0;
+  padding: 19px 24px 24px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+}
+
+.help-section {
+  margin: 0 0 15px;
+  padding: 19px 20px;
+  border: 1px solid var(--border-color, #D5DED7);
+  border-radius: 18px;
+  background: #FFFFFF;
+}
+
+.help-section:last-child {
+  margin-bottom: 0;
+}
+
+.help-section--accent {
+  border-color: #B9D2C2;
+  background: #EDF4EE;
+}
+
+.help-section--offline {
+  border-color: #D8D6C5;
+  background: #F7F5EB;
+}
+
+.help-section h3 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 11px;
+  color: var(--text-primary, #1D302B);
+  font-size: 22px;
+  font-weight: 850;
+  line-height: 1.3;
+}
+
+.help-section h3 span {
+  flex: 0 0 auto;
+  font-size: 25px;
+}
+
+.help-section p,
+.help-section li {
+  color: var(--text-secondary, #4B5F57);
+  font-size: 18px;
+  line-height: 1.55;
+}
+
+.help-section p {
+  margin: 9px 0 0;
+}
+
+.help-section ol,
+.help-section ul {
+  margin: 8px 0 0;
+  padding-left: 27px;
+}
+
+.help-section li {
+  padding-left: 4px;
+  margin: 7px 0;
+}
+
+.help-section li::marker {
+  color: var(--accent-primary, #176B57);
+  font-weight: 800;
+}
+
+.help-section .help-note {
+  margin-top: 13px;
+  padding: 11px 13px;
+  border-radius: 12px;
+  background: var(--bg-subtle, #EDF2EB);
+  color: var(--text-primary, #1D302B);
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.help-dialog__footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 15px 24px;
+  border-top: 1px solid var(--border-color, #D5DED7);
+  background: #FFFFFF;
+}
+
+.help-dialog__footer > span {
+  color: var(--text-secondary, #4B5F57);
+  font-size: 15px;
+  line-height: 1.35;
+}
+
+.help-done-btn {
+  flex: 0 0 auto;
+  width: auto;
+  min-width: 145px;
+  min-height: 56px;
+  padding: 12px 20px;
+  font-size: 19px;
+}
+
+@media (max-width: 520px) {
+  .help-dialog {
+    width: calc(100vw - 18px);
+    max-height: 92vh;
+    max-height: 92dvh;
+    border-radius: 19px;
+  }
+
+  .help-dialog__panel {
+    max-height: 92vh;
+    max-height: 92dvh;
+  }
+
+  .help-dialog__header {
+    padding: 19px 17px 16px;
+    gap: 10px;
+  }
+
+  .help-dialog__intro {
+    font-size: 17px;
+  }
+
+  .help-close-btn {
+    flex-basis: 45px;
+    width: 45px;
+    height: 45px;
+  }
+
+  .help-dialog__content {
+    padding: 13px 12px 16px;
+  }
+
+  .help-section {
+    padding: 16px 15px;
+    border-radius: 15px;
+  }
+
+  .help-section h3 {
+    font-size: 20px;
+  }
+
+  .help-section p,
+  .help-section li {
+    font-size: 17px;
+  }
+
+  .help-dialog__footer {
+    align-items: stretch;
+    flex-direction: column;
+    padding: 12px 15px 15px;
+  }
+
+  .help-done-btn {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .help-open-btn {
+    transition: none;
+  }
+}

@@ -1,0 +1,1184 @@
+/*
+ * «Ясный Ум» — обновлённая визуальная тема.
+ * Полная замена содержимого static/styles.css.
+ * Сохраняет существующие HTML-классы и классы игрового модуля games.js.
+ */
+
+:root {
+  color-scheme: light;
+
+  /* Основная палитра: спокойный шалфейный фон и глубокий зелёный акцент. */
+  --bg-main: #F5F6F1;
+  --bg-card: #FFFFFF;
+  --bg-subtle: #EDF2EB;
+  --text-primary: #1D302B;
+  --text-secondary: #4B5F57;
+  --border-color: #D5DED7;
+
+  --accent-primary: #176B57;
+  --accent-primary-active: #115443;
+  --accent-green: #26734D;
+  --accent-green-bg: #E5F2E8;
+  --accent-amber: #80530C;
+  --accent-amber-bg: #FFF3D6;
+  --accent-red: #A23432;
+  --accent-red-bg: #FCE9E7;
+
+  --radius-sm: 12px;
+  --radius-md: 18px;
+  --radius-lg: 26px;
+  --shadow-soft: 0 8px 26px rgba(29, 48, 43, 0.075);
+  --shadow-raised: 0 13px 32px rgba(29, 48, 43, 0.11);
+  --focus-ring: #A66B13;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html {
+  min-width: 320px;
+  min-height: 100%;
+  background: var(--bg-main);
+  scroll-behavior: smooth;
+  text-size-adjust: 100%;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  width: 100%;
+  min-width: 320px;
+  min-height: 100vh;
+  margin: 0;
+  background:
+    radial-gradient(ellipse at 50% -12%, rgba(218, 231, 216, 0.72), transparent 48%),
+    var(--bg-main);
+  color: var(--text-primary);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  font-size: 20px;
+  line-height: 1.5;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+button {
+  font: inherit;
+}
+
+button,
+[role="button"] {
+  touch-action: manipulation;
+}
+
+button:focus-visible,
+a:focus-visible,
+[tabindex]:focus-visible {
+  outline: 4px solid var(--focus-ring);
+  outline-offset: 3px;
+}
+
+::selection {
+  background: #D7E9DC;
+  color: var(--text-primary);
+}
+
+.app-wrapper {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 660px;
+  min-height: 100vh;
+  margin: 0 auto;
+  padding: 28px 22px 42px;
+}
+
+/* Переключение экранов */
+.screen {
+  display: none;
+  flex: 1;
+  flex-direction: column;
+  gap: 25px;
+  min-width: 0;
+}
+
+.screen.active {
+  display: flex;
+}
+
+/* Главный экран */
+.home-header {
+  padding: 14px 8px 4px;
+  text-align: center;
+}
+
+.app-title {
+  margin: 0;
+  color: #173F35;
+  font-size: clamp(36px, 8vw, 43px);
+  font-weight: 850;
+  line-height: 1.12;
+  letter-spacing: -1.15px;
+}
+
+.app-subtitle {
+  max-width: 440px;
+  margin: 10px auto 0;
+  color: var(--text-secondary);
+  font-size: 20px;
+  line-height: 1.45;
+}
+
+/* Кнопки */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 66px;
+  padding: 16px 23px;
+  border: 2px solid transparent;
+  border-radius: var(--radius-md);
+  color: var(--text-primary);
+  font-size: 22px;
+  font-weight: 750;
+  line-height: 1.25;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+  user-select: none;
+  transition: background-color 160ms ease, border-color 160ms ease, box-shadow 160ms ease, transform 160ms ease;
+}
+
+.btn:active {
+  transform: translateY(1px) scale(0.99);
+}
+
+.btn-huge {
+  min-height: 78px;
+  padding: 18px 26px;
+  border-radius: 22px;
+  font-size: 25px;
+}
+
+.btn-large {
+  min-height: 66px;
+  font-size: 22px;
+}
+
+.btn-primary {
+  border-color: var(--accent-primary);
+  background: var(--accent-primary);
+  color: #FFFFFF;
+  box-shadow: 0 8px 18px rgba(23, 107, 87, 0.20);
+}
+
+.btn-primary:hover {
+  border-color: var(--accent-primary-active);
+  background: var(--accent-primary-active);
+  box-shadow: 0 10px 22px rgba(23, 107, 87, 0.24);
+}
+
+.btn-primary:active {
+  background: var(--accent-primary-active);
+}
+
+.btn-secondary {
+  border-color: #D5DED7;
+  background: #EFF3ED;
+  color: var(--text-primary);
+}
+
+.btn-secondary:hover {
+  border-color: #B8C9BD;
+  background: #E6EEE7;
+}
+
+.btn-outline {
+  border-color: #C8D5CC;
+  background: #FFFFFF;
+  color: var(--text-primary);
+  box-shadow: 0 3px 10px rgba(29, 48, 43, 0.04);
+}
+
+.btn-outline:hover {
+  border-color: var(--accent-primary);
+  background: #F5F8F4;
+}
+
+.btn-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 25px;
+  line-height: 1;
+}
+
+.btn:disabled,
+button:disabled {
+  cursor: not-allowed;
+}
+
+.primary-action {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 22px 20px 19px;
+  border: 1px solid rgba(213, 222, 215, 0.9);
+  border-radius: var(--radius-lg);
+  background: rgba(255, 255, 255, 0.84);
+  box-shadow: var(--shadow-soft);
+}
+
+.primary-action .btn {
+  max-width: 510px;
+}
+
+.action-hint {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: 18px;
+  text-align: center;
+}
+
+/* Статистика */
+.stats-card {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  padding: 22px;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  background: var(--bg-card);
+  box-shadow: var(--shadow-soft);
+}
+
+.streak-banner {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 17px 19px;
+  border: 1px solid #E8CB86;
+  border-radius: var(--radius-md);
+  background: var(--accent-amber-bg);
+}
+
+.streak-icon {
+  flex: 0 0 auto;
+  font-size: 38px;
+  line-height: 1;
+}
+
+.streak-info {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.streak-label {
+  color: var(--text-primary);
+  font-size: 18px;
+  line-height: 1.35;
+}
+
+.streak-value {
+  color: var(--accent-amber);
+  font-size: 31px;
+  font-weight: 850;
+  line-height: 1.2;
+}
+
+.section-heading-small {
+  margin: 0 0 12px;
+  color: var(--text-primary);
+  font-size: 21px;
+  font-weight: 800;
+  line-height: 1.3;
+}
+
+/* График за 7 дней */
+.weekly-chart {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  align-items: end;
+  gap: 9px;
+  height: 164px;
+  padding: 19px 4px 8px;
+}
+
+.chart-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 7px;
+  height: 100%;
+  min-width: 0;
+}
+
+.chart-val {
+  min-height: 22px;
+  color: var(--text-secondary);
+  font-size: 16px;
+  font-weight: 750;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.chart-bar-wrap {
+  display: flex;
+  align-items: flex-end;
+  width: 100%;
+  max-width: 42px;
+  height: 91px;
+  overflow: hidden;
+  border: 1px solid #E0E8E0;
+  border-radius: 10px 10px 7px 7px;
+  background: #F0F3EE;
+}
+
+.chart-bar {
+  width: 100%;
+  min-height: 5px;
+  border-radius: 8px 8px 0 0;
+  background: linear-gradient(180deg, #55A47B 0%, #27734D 100%);
+  transition: height 280ms ease;
+}
+
+.chart-bar.empty {
+  background: transparent;
+}
+
+.chart-day {
+  color: var(--text-primary);
+  font-size: 16px;
+  font-weight: 750;
+}
+
+.chart-col.is-today .chart-day {
+  color: var(--accent-primary);
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+}
+
+.chart-col.is-today .chart-bar-wrap {
+  border-color: #A9C9B5;
+  background: #EAF2EB;
+}
+
+/* Выбор игры */
+.section-heading {
+  margin: 0 0 14px;
+  color: var(--text-primary);
+  font-size: 24px;
+  font-weight: 850;
+  line-height: 1.25;
+}
+
+.games-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.game-card {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 17px;
+  width: 100%;
+  min-height: 116px;
+  padding: 17px 18px;
+  overflow: hidden;
+  border: 1px solid var(--border-color);
+  border-radius: 22px;
+  background: #FFFFFF;
+  color: var(--text-primary);
+  text-align: left;
+  cursor: pointer;
+  box-shadow: 0 5px 16px rgba(29, 48, 43, 0.055);
+  transition: border-color 160ms ease, box-shadow 160ms ease, transform 160ms ease, background-color 160ms ease;
+}
+
+.game-card::before {
+  position: absolute;
+  top: 15px;
+  bottom: 15px;
+  left: 0;
+  width: 4px;
+  border-radius: 0 5px 5px 0;
+  background: #8CB9A0;
+  content: "";
+}
+
+.game-card[data-game="math"]::before {
+  background: #83A9C7;
+}
+
+.game-card[data-game="quests"]::before {
+  background: #D4A45C;
+}
+
+.game-card:hover {
+  transform: translateY(-2px);
+  border-color: #A9C7B4;
+  background: #FEFFFE;
+  box-shadow: var(--shadow-raised);
+}
+
+.game-card:active {
+  transform: scale(0.99);
+  border-color: var(--accent-primary);
+}
+
+.game-card-icon {
+  display: flex;
+  flex: 0 0 66px;
+  align-items: center;
+  justify-content: center;
+  width: 66px;
+  height: 66px;
+  border: 1px solid #DCE9DF;
+  border-radius: 19px;
+  background: #EDF5EE;
+  font-size: 39px;
+  line-height: 1;
+}
+
+.game-card[data-game="math"] .game-card-icon {
+  border-color: #D9E5F0;
+  background: #EDF3F9;
+}
+
+.game-card[data-game="quests"] .game-card-icon {
+  border-color: #F0E2C8;
+  background: #FBF3E5;
+}
+
+.game-card-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.game-card-title {
+  color: var(--text-primary);
+  font-size: 23px;
+  font-weight: 850;
+  line-height: 1.25;
+}
+
+.game-card-desc {
+  color: var(--text-secondary);
+  font-size: 17px;
+  line-height: 1.4;
+}
+
+.game-card-level {
+  margin-top: 4px;
+  color: var(--accent-primary);
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.game-card-level strong {
+  font-weight: 850;
+}
+
+.sync-footer {
+  margin-top: auto;
+  padding-top: 8px;
+  text-align: center;
+}
+
+.sync-status {
+  color: var(--text-secondary);
+  font-size: 16px;
+  line-height: 1.4;
+}
+
+/* Экран игры */
+.game-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.btn-back {
+  width: auto;
+  min-width: 120px;
+  min-height: 58px;
+  padding: 12px 19px;
+  font-size: 19px;
+}
+
+.game-meta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.game-mode-badge,
+.game-level-badge {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  padding: 8px 13px;
+  border: 1px solid #D7E1D9;
+  border-radius: 12px;
+  background: #EFF3EE;
+  color: var(--text-primary);
+  font-size: 16px;
+  font-weight: 750;
+  line-height: 1.2;
+}
+
+.game-level-badge {
+  border-color: #C5DDD0;
+  background: #E8F2EB;
+  color: #175B49;
+}
+
+.game-screen-title {
+  margin: 0;
+  color: #173F35;
+  font-size: clamp(29px, 6vw, 35px);
+  font-weight: 850;
+  line-height: 1.2;
+  text-align: center;
+}
+
+.game-instruction {
+  max-width: 560px;
+  margin: -12px auto 0;
+  color: var(--text-secondary);
+  font-size: 19px;
+  line-height: 1.45;
+  text-align: center;
+}
+
+.game-board {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: center;
+  gap: 20px;
+  min-width: 0;
+  min-height: 390px;
+  padding: 25px 21px;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  background: #FFFFFF;
+  box-shadow: var(--shadow-soft);
+}
+
+/* Игра: карточки на память */
+.cards-status,
+.cards-progress {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.4;
+  text-align: center;
+}
+
+.cards-progress {
+  color: var(--accent-primary);
+}
+
+.cards-grid {
+  display: grid;
+  grid-template-columns: repeat(var(--cards-columns, 2), minmax(0, 1fr));
+  gap: 12px;
+  width: 100%;
+  max-width: 470px;
+  margin: 0 auto;
+}
+
+.memory-card {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-width: 0;
+  min-height: 60px;
+  aspect-ratio: 1 / 1;
+  border: 2px solid #D6E1D8;
+  border-radius: 17px;
+  background: #FFFFFF;
+  color: var(--text-primary);
+  font-size: clamp(28px, 7vw, 44px);
+  line-height: 1;
+  cursor: pointer;
+  box-shadow: 0 3px 9px rgba(29, 48, 43, 0.045);
+  transition: background-color 160ms ease, border-color 160ms ease, transform 160ms ease, box-shadow 160ms ease;
+}
+
+.memory-card:hover:not(:disabled) {
+  border-color: #80AE93;
+  box-shadow: 0 5px 13px rgba(29, 48, 43, 0.09);
+}
+
+.memory-card:active:not(:disabled) {
+  transform: scale(0.96);
+}
+
+.memory-card.is-hidden {
+  border-color: #145746;
+  background:
+    radial-gradient(circle at 50% 50%, rgba(255,255,255,0.12) 0 2px, transparent 3px),
+    linear-gradient(145deg, #277B63, #155744);
+  background-size: 18px 18px, auto;
+  color: #FFFFFF;
+  font-size: 35px;
+  font-weight: 850;
+}
+
+.memory-card.is-open {
+  border-color: #8FB9A0;
+  background: #F1F7F1;
+}
+
+.memory-card.is-matched {
+  border-color: #75A889;
+  background: var(--accent-green-bg);
+  cursor: default;
+  opacity: 1;
+  box-shadow: none;
+}
+
+.memory-card:disabled {
+  opacity: 1;
+  cursor: default;
+}
+
+/* Игра: устный счёт */
+.math-step-label {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: 18px;
+  font-weight: 750;
+  text-align: center;
+}
+
+.math-expression {
+  color: var(--text-primary);
+  font-size: clamp(33px, 8vw, 45px);
+  font-weight: 850;
+  line-height: 1.2;
+  text-align: center;
+  overflow-wrap: anywhere;
+  font-variant-numeric: tabular-nums;
+}
+
+.math-answer-display {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  max-width: 390px;
+  min-height: 72px;
+  margin: 0 auto;
+  padding: 12px 17px;
+  border: 2px solid #79A990;
+  border-radius: 17px;
+  background: #F5F9F5;
+  color: var(--text-primary);
+  font-size: 31px;
+  font-weight: 850;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+
+.math-answer-display.is-empty {
+  color: #52665E;
+  font-size: 20px;
+  font-weight: 550;
+}
+
+.math-feedback {
+  min-height: 29px;
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: 18px;
+  font-weight: 650;
+  line-height: 1.4;
+  text-align: center;
+}
+
+.math-feedback.is-success {
+  color: var(--accent-green);
+}
+
+.math-feedback.is-error,
+.math-feedback.is-warning {
+  color: var(--accent-red);
+}
+
+.math-keypad {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 11px;
+  width: 100%;
+  max-width: 390px;
+  margin: 0 auto;
+}
+
+.math-key {
+  min-width: 0;
+  min-height: 66px;
+  padding: 10px;
+  border: 1px solid #D2DED5;
+  border-radius: 15px;
+  background: #F8FAF7;
+  color: var(--text-primary);
+  font-size: 26px;
+  font-weight: 850;
+  cursor: pointer;
+  box-shadow: 0 3px 8px rgba(29, 48, 43, 0.045);
+  transition: background-color 150ms ease, border-color 150ms ease, transform 150ms ease;
+}
+
+.math-key:hover {
+  border-color: #9BBCA6;
+  background: #EEF5EF;
+}
+
+.math-key:active {
+  transform: scale(0.97);
+  background: #E6EFE7;
+}
+
+.math-key-delete {
+  border-color: #E6D8BC;
+  background: #FBF5E9;
+  color: #684A1E;
+}
+
+.math-key-submit {
+  border-color: var(--accent-primary);
+  background: var(--accent-primary);
+  color: #FFFFFF;
+  font-size: 19px;
+}
+
+.math-key-submit:hover {
+  border-color: var(--accent-primary-active);
+  background: var(--accent-primary-active);
+}
+
+/* Игра: житейская логика */
+.quests-loading,
+.quests-level {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: 18px;
+  font-weight: 750;
+  text-align: center;
+}
+
+.quests-question {
+  margin: 0;
+  color: var(--text-primary);
+  font-size: 23px;
+  line-height: 1.45;
+  font-weight: 800;
+}
+
+.quests-options {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.quest-option {
+  width: 100%;
+  min-height: 66px;
+  padding: 14px 17px;
+  border: 1px solid #D4DED6;
+  border-radius: 16px;
+  background: #FAFCF9;
+  color: var(--text-primary);
+  text-align: left;
+  font-size: 19px;
+  font-weight: 700;
+  line-height: 1.4;
+  cursor: pointer;
+  box-shadow: 0 3px 8px rgba(29, 48, 43, 0.035);
+  transition: background-color 150ms ease, border-color 150ms ease, transform 150ms ease;
+}
+
+.quest-option:hover:not(:disabled) {
+  border-color: #8FB59D;
+  background: #F0F6F0;
+}
+
+.quest-option:active:not(:disabled) {
+  transform: scale(0.99);
+}
+
+.quest-option:disabled {
+  opacity: 1;
+  cursor: default;
+}
+
+.quest-option.is-correct {
+  border: 2px solid var(--accent-green);
+  background: var(--accent-green-bg);
+}
+
+.quest-option.is-wrong {
+  border: 2px solid var(--accent-red);
+  background: var(--accent-red-bg);
+}
+
+.quests-feedback {
+  margin: 0;
+  font-size: 19px;
+  font-weight: 800;
+  line-height: 1.4;
+}
+
+.quests-feedback.is-success {
+  color: var(--accent-green);
+}
+
+.quests-feedback.is-error {
+  color: var(--accent-red);
+}
+
+.quests-explanation {
+  margin: 0;
+  padding: 16px 18px;
+  border: 1px solid #DCE6DC;
+  border-radius: 15px;
+  background: #F1F5EF;
+  color: var(--text-primary);
+  font-size: 18px;
+  line-height: 1.5;
+}
+
+.quests-continue[hidden],
+.quests-explanation[hidden] {
+  display: none;
+}
+
+.game-error {
+  margin: 0;
+  color: var(--accent-red);
+  font-size: 19px;
+  text-align: center;
+}
+
+/* Экран результатов */
+.result-card {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  width: 100%;
+  max-width: 590px;
+  margin: auto 0;
+  padding: 31px 25px;
+  border: 1px solid var(--border-color);
+  border-radius: 28px;
+  background: #FFFFFF;
+  text-align: center;
+  box-shadow: var(--shadow-soft);
+}
+
+.result-icon {
+  font-size: 62px;
+  line-height: 1;
+}
+
+.result-title {
+  margin: 0;
+  color: #173F35;
+  font-size: 33px;
+  font-weight: 850;
+  line-height: 1.2;
+}
+
+.result-message {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: 20px;
+  line-height: 1.5;
+}
+
+.result-metrics {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.metric-box {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 7px;
+  min-width: 0;
+  min-height: 94px;
+  padding: 14px 8px;
+  border: 1px solid #DDE6DE;
+  border-radius: 16px;
+  background: #F3F6F1;
+}
+
+.metric-label {
+  color: var(--text-secondary);
+  font-size: 16px;
+  line-height: 1.3;
+}
+
+.metric-value {
+  color: var(--text-primary);
+  font-size: 21px;
+  font-weight: 850;
+  line-height: 1.25;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+
+.result-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+  margin-top: 7px;
+}
+
+/* Планшеты и широкие окна */
+@media (min-width: 720px) {
+  .app-wrapper {
+    padding-top: 36px;
+    padding-bottom: 50px;
+  }
+
+  .screen {
+    gap: 27px;
+  }
+
+  .game-board {
+    padding: 30px 28px;
+  }
+}
+
+/* Узкие телефоны */
+@media (max-width: 420px) {
+  body {
+    font-size: 19px;
+  }
+
+  .app-wrapper {
+    padding: 19px 14px 30px;
+  }
+
+  .screen {
+    gap: 20px;
+  }
+
+  .home-header {
+    padding-top: 8px;
+  }
+
+  .app-title {
+    font-size: 36px;
+  }
+
+  .app-subtitle {
+    font-size: 18px;
+  }
+
+  .primary-action {
+    padding: 17px 13px 15px;
+  }
+
+  .btn-huge {
+    min-height: 72px;
+    padding: 15px 16px;
+    font-size: 22px;
+  }
+
+  .action-hint {
+    font-size: 16px;
+  }
+
+  .stats-card {
+    padding: 16px 14px;
+  }
+
+  .streak-banner {
+    padding: 14px;
+  }
+
+  .weekly-chart {
+    gap: 5px;
+  }
+
+  .chart-val {
+    font-size: 16px;
+  }
+
+  .chart-day {
+    font-size: 16px;
+  }
+
+  .game-card {
+    min-height: 108px;
+    gap: 13px;
+    padding: 14px 13px;
+  }
+
+  .game-card-icon {
+    flex-basis: 56px;
+    width: 56px;
+    height: 56px;
+    border-radius: 16px;
+    font-size: 33px;
+  }
+
+  .game-card-title {
+    font-size: 21px;
+  }
+
+  .game-card-desc {
+    font-size: 16px;
+  }
+
+  .game-card-level {
+    font-size: 16px;
+  }
+
+  .btn-back {
+    min-width: 103px;
+    min-height: 54px;
+    padding: 10px 13px;
+    font-size: 18px;
+  }
+
+  .game-mode-badge,
+  .game-level-badge {
+    min-height: 36px;
+    padding: 7px 9px;
+    font-size: 16px;
+  }
+
+  .game-screen-title {
+    font-size: 29px;
+  }
+
+  .game-instruction {
+    font-size: 17px;
+  }
+
+  .game-board {
+    min-height: 360px;
+    padding: 19px 14px;
+    gap: 17px;
+  }
+
+  .cards-grid {
+    gap: 8px;
+  }
+
+  .memory-card {
+    min-height: 52px;
+    border-radius: 13px;
+  }
+
+  .math-keypad {
+    gap: 8px;
+  }
+
+  .math-key {
+    min-height: 59px;
+  }
+
+  .quests-question {
+    font-size: 21px;
+  }
+
+  .quest-option {
+    min-height: 61px;
+    padding: 12px 13px;
+    font-size: 18px;
+  }
+
+  .result-card {
+    padding: 24px 15px;
+    gap: 18px;
+  }
+
+  .result-title {
+    font-size: 29px;
+  }
+
+  .result-message {
+    font-size: 18px;
+  }
+
+  .result-metrics {
+    gap: 6px;
+  }
+
+  .metric-box {
+    min-height: 85px;
+    padding: 10px 5px;
+  }
+
+  .metric-label {
+    font-size: 16px;
+  }
+
+  .metric-value {
+    font-size: 18px;
+  }
+}
+
+@media (max-width: 350px) {
+  .app-wrapper {
+    padding-right: 11px;
+    padding-left: 11px;
+  }
+
+  .game-meta {
+    gap: 5px;
+  }
+
+  .game-mode-badge,
+  .game-level-badge {
+    padding-right: 7px;
+    padding-left: 7px;
+    font-size: 16px;
+  }
+
+  .result-metrics {
+    grid-template-columns: 1fr;
+  }
+
+  .metric-box {
+    min-height: 68px;
+  }
+}
+
+/* Уважение системной настройки уменьшения анимации. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

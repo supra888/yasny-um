@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#FAF8F5" />
+  <meta name="description" content="Простой и удобный тренажер памяти, внимания и счета" />
+  <title>Ясный Ум — Тренажер памяти</title>
+  <link rel="manifest" href="/static/manifest.json" />
+  <link rel="stylesheet" href="/static/styles.css" />
+  <link rel="stylesheet" href="/static/help.css" />
+  <link rel="apple-touch-icon" href="/static/icon-192.png" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+</head>
+<body>
+  <div class="app-wrapper">
+
+    <!-- ================= ЭКРАН 1: ГЛАВНЫЙ ДАШБОРД ================= -->
+    <main id="screen-home" class="screen active" aria-label="Главный экран">
+      <header class="home-header">
+        <h1 class="app-title">Ясный Ум</h1>
+        <p class="app-subtitle">Ежедневная зарядка для памяти и внимания</p>
+      </header>
+
+      <!-- Главная кнопка запуска комплексной тренировки -->
+      <section class="primary-action">
+        <button id="btn-start-daily" class="btn btn-primary btn-huge" type="button">
+          <span class="btn-icon" aria-hidden="true">▶</span>
+          <span>Начать тренировку</span>
+        </button>
+        <p class="action-hint" id="daily-status-text">3 короткие игры подряд в комфортном темпе</p>
+      </section>
+
+      <!-- Блок статистики: Дни подряд и График за 7 дней -->
+      <section class="stats-card" aria-label="Ваша статистика">
+        <div class="streak-banner">
+          <div class="streak-icon" aria-hidden="true">☀️</div>
+          <div class="streak-info">
+            <span class="streak-label">Дней подряд в тонусе:</span>
+            <strong class="streak-value" id="streak-count">0</strong>
+          </div>
+        </div>
+
+        <div class="chart-section">
+          <h2 class="section-heading-small">Успешность за неделю</h2>
+          <div id="weekly-chart" class="weekly-chart" role="img" aria-label="График успешности за последние 7 дней">
+            <!-- Столбцы графика генерируются в app.js -->
+          </div>
+        </div>
+      </section>
+
+      <!-- Выбор отдельной мини-игры -->
+      <section class="games-list-section" aria-label="Отдельные упражнения">
+        <h2 class="section-heading">Или выберите одну игру:</h2>
+
+        <div class="games-grid">
+          <button class="game-card" data-game="cards" type="button">
+            <div class="game-card-icon" aria-hidden="true">🃏</div>
+            <div class="game-card-body">
+              <span class="game-card-title">Карточки</span>
+              <span class="game-card-desc">Запоминайте расположение парных картинок</span>
+              <span class="game-card-level">Сложность: <strong id="lvl-cards">2</strong> из 10</span>
+            </div>
+          </button>
+
+          <button class="game-card" data-game="math" type="button">
+            <div class="game-card-icon" aria-hidden="true">🔢</div>
+            <div class="game-card-body">
+              <span class="game-card-title">Устный счет</span>
+              <span class="game-card-desc">Решайте простые математические цепочки в уме</span>
+              <span class="game-card-level">Сложность: <strong id="lvl-math">2</strong> из 10</span>
+            </div>
+          </button>
+
+          <button class="game-card" data-game="quests" type="button">
+            <div class="game-card-icon" aria-hidden="true">💡</div>
+            <div class="game-card-body">
+              <span class="game-card-title">Житейская логика</span>
+              <span class="game-card-desc">Короткие жизненные задачки на смекалку</span>
+              <span class="game-card-level">Сложность: <strong id="lvl-quests">2</strong> из 10</span>
+            </div>
+          </button>
+        </div>
+      </section>
+
+      <footer class="sync-footer">
+        <span id="sync-indicator" class="sync-status">Прогресс сохранен на устройстве</span>
+      </footer>
+    </main>
+
+    <!-- ================= ЭКРАН 2: ИГРОВОЕ ПОЛЕ ================= -->
+    <section id="screen-game" class="screen" aria-label="Игровой экран">
+      <header class="game-topbar">
+        <button id="btn-exit-game" class="btn btn-outline btn-back" type="button">
+          ← Выход
+        </button>
+        <div class="game-meta">
+          <span id="game-mode-badge" class="game-mode-badge">Игра</span>
+          <span id="game-level-badge" class="game-level-badge">Уровень 2</span>
+        </div>
+      </header>
+
+      <h2 id="game-title" class="game-screen-title">Название игры</h2>
+      <p id="game-instruction" class="game-instruction">Инструкция к упражнению</p>
+
+      <!-- Контейнер, куда games.js будет отрисовывать активную игру -->
+      <div id="game-board" class="game-board"></div>
+    </section>
+
+    <!-- ================= ЭКРАН 3: РЕЗУЛЬТАТЫ РАУНДА / ТРЕНИРОВКИ ================= -->
+    <section id="screen-result" class="screen" aria-label="Результаты упражнения">
+      <div class="result-card">
+        <div id="result-icon" class="result-icon" aria-hidden="true">🌟</div>
+        <h2 id="result-title" class="result-title">Отличная работа!</h2>
+        <p id="result-message" class="result-message">Вы успешно справились с заданием.</p>
+
+        <div class="result-metrics" id="result-metrics">
+          <div class="metric-box">
+            <span class="metric-label">Время</span>
+            <strong class="metric-value" id="res-time">0 сек</strong>
+          </div>
+          <div class="metric-box">
+            <span class="metric-label">Ошибки</span>
+            <strong class="metric-value" id="res-errors">0</strong>
+          </div>
+          <div class="metric-box">
+            <span class="metric-label">Сложность</span>
+            <strong class="metric-value" id="res-diff-change">Уровень 2</strong>
+          </div>
+        </div>
+
+        <div class="result-actions">
+          <button id="btn-result-next" class="btn btn-primary btn-huge" type="button">
+            Продолжить
+          </button>
+          <button id="btn-result-home" class="btn btn-secondary btn-large" type="button">
+            На главный экран
+          </button>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- Ядро приложения (Шаг 2) и Мини-игры (Шаг 3) -->
+  <script src="/static/app.js"></script>
+  <script>
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("/sw.js", { scope: "/" })
+          .then((registration) => {
+            console.log("Service Worker зарегистрирован:", registration.scope);
+          })
+          .catch((error) => {
+            console.error("Ошибка регистрации Service Worker:", error);
+          });
+      });
+    }
+  </script>
+  <script src="/static/games.js"></script>
+  <script src="/static/help.js"></script>
+</body>
+</html>
